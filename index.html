@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#192530">
+  <meta name="description" content="河对岸亮着灯。你戴上耳机，在一张长椅上坐完一首歌。">
+  <title>坐像 · Seated Portrait</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="坐像 · Seated Portrait">
+  <meta property="og:description" content="河对岸亮着灯。你戴上耳机，在一张长椅上坐完一首歌。">
+  <meta property="og:image" content="media/seated-portrait.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="《坐像》：从椅上看蓝灰色的哈德逊河，远岸灯亮。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="type/portrait-title.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="license" href="现场录音署名.md" title="河岸现场声音署名与许可">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="media/riverbank.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="river.css?v=2">
+  <script defer src="score.js"></script>
+  <script defer src="river.js"></script>
+  <script defer src="look.js"></script>
+  <script defer src="coda.js?v=4"></script>
+</head>
+<body>
+  <main id="seated-portrait" aria-label="坐像">
+    <div class="scene" role="img" aria-label="坐在岸边望向哈德逊河。左边的高楼与科尔盖特大钟立在水边，对岸城市的灯光倒映在河面。">
+      <div id="projection" aria-hidden="true"><div id="head"><div id="surround"></div></div></div>
+      <div id="view">
+        <img id="still" src="media/riverbank.jpg" alt="" fetchpriority="high">
+        <video id="water" data-movie="media/riverbank.mp4" muted playsinline loop disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+        <img id="far-windows" src="media/windows.png" alt="" aria-hidden="true">
+      </div>
+      <div id="memory" aria-hidden="true">
+        <div id="proofs"></div>
+        <video id="coda" muted playsinline disablepictureinpicture disableremoteplayback preload="none"></video>
+        <canvas id="held-coda" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <h1 id="work-title"><span lang="zh-CN">坐像</span><i lang="en">Seated Portrait</i></h1>
+    <audio id="song" preload="none" src="media/song.mp3"></audio>
+    <button id="headphones" type="button" data-on="false">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 15v-3.4a8.5 8.5 0 1 1 17 0V15"/>
+          <path d="M5.6 19.9v.7c0 2 1.5 2.3 3.1 1.8l1.1-.35c1.2-.35 2.2-.2 3.2.45"/>
+          <rect x="3.4" y="12.3" width="4.4" height="7.4" rx="1.9"/>
+          <rect x="16.2" y="12.3" width="4.4" height="7.4" rx="1.9"/>
+        </g>
+      </svg>
+      <span id="action">戴上耳机</span>
+    </button>
+    <span class="sr-only" id="message" role="status"></span>
+  </main>
+</body>
+</html>
