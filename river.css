@@ -20,57 +20,27 @@ main, .scene { position: absolute; inset: 0; overflow: hidden; }
 @media (min-aspect-ratio: 2/1) { .scene { --focus-y: 52%; } }
 #headphones {
   position: absolute;
-  right: max(1.75rem, env(safe-area-inset-right));
-  bottom: max(1.6rem, env(safe-area-inset-bottom));
-  min-height: 48px;
-  display: inline-flex; align-items: center; justify-content: center; gap: .58em;
-  padding: .6em 1.12em;
-  border: 1px solid rgb(240 245 241 / .46);
-  border-radius: 999px;
-  color: #f2f3ee; background: rgb(17 26 29 / .84);
-  box-shadow: 0 2px 9px rgb(5 13 17 / .15);
-  font: inherit; font-size: .895rem; font-weight: 500; letter-spacing: .045em;
+  right: max(3.4vw, 1.1rem, env(safe-area-inset-right));
+  bottom: max(4.4vh, 1rem, env(safe-area-inset-bottom));
+  width: 48px; height: 48px; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid rgb(220 222 207 / .4); border-radius: 50%;
+  color: #edece4; background: rgb(17 27 30 / .81);
+  box-shadow: 0 2px 9px rgb(6 13 15 / .13);
   -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer;
   transition: background-color 180ms, border-color 180ms, color 180ms;
 }
-#headphones svg { display: block; width: 20px; height: 20px; flex: none; }
-#headphones[data-on="true"] { color: #162527; background: #e0e6df; border-color: #e0e6df; }
-#headphones[data-on="true"] rect { fill: currentColor; }
+#headphones svg { display: block; width: 21px; height: 21px; }
+#headphones[aria-pressed="true"] { background: #e5e2d4; border-color: #e5e2d4; color: #172a2c; }
+#headphones[aria-pressed="true"] rect { fill: currentColor; }
 @media (hover: hover) { #headphones:hover { border-color: #f3f5ee; } }
 #headphones:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-@media (max-width: 640px) {
-  #headphones { right: max(1.12rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); }
-}
 @media (prefers-reduced-motion: reduce) { #headphones { transition: none; } }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap;
   clip-path: inset(50%); margin: -1px; padding: 0; border: 0;
 }
 
-@font-face {
-  font-family: 'Portrait Song'; font-style: normal; font-weight: 400;
-  font-display: swap; src: url('type/portrait-title.ttf') format('truetype');
-}
-#work-title {
-  position: absolute; left: max(7.1vw, env(safe-area-inset-left)); top: 10.5%;
-  margin: 0; color: #ece9de; font-weight: 400; pointer-events: none;
-  text-shadow: 0 1px 12px rgb(3 12 19 / .26);
-  animation: opening 5.2s both;
-}
-#work-title span {
-  display: block; font: 400 clamp(3.1rem, 6.35vw, 6.7rem)/1.17 'Portrait Song', 'Songti SC', 'SimSun', serif;
-  letter-spacing: .13em;
-}
-#work-title i {
-  display: block; margin: .41em 0 0 .2em;
-  font: italic clamp(1.02rem, 1.55vw, 1.6rem)/1.12 Baskerville, 'Iowan Old Style', Georgia, serif;
-  letter-spacing: .012em;
-}
-@keyframes opening {
-  0% { opacity: 0; }
-  18%, 67% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
-}
 #memory, #proofs, #proofs img, #coda, #held-coda { position: absolute; inset: 0; width: 100%; height: 100%; }
 #memory { opacity: 0; transition: opacity 820ms cubic-bezier(.28,0,.32,1); }
 #memory.visible { opacity: 1; transition-duration: 360ms; }
@@ -81,24 +51,12 @@ main, .scene { position: absolute; inset: 0; overflow: hidden; }
 #coda.synced { opacity: 1; }
 #held-coda { visibility: hidden; }
 #memory.holding #held-coda { visibility: visible; }
-#headphones {
-  right: max(3.4vw, 1.1rem, env(safe-area-inset-right));
-  bottom: max(4.4vh, 1rem, env(safe-area-inset-bottom));
-  background: rgb(17 27 30 / .81); border-color: rgb(220 222 207 / .4);
-  color: #edece4; letter-spacing: .09em; gap: .65em; padding: .55em 1.12em;
-  font-weight: 400; box-shadow: 0 2px 9px rgb(6 13 15 / .13);
-}
-#headphones[data-on="true"] { background: #e5e2d4; border-color: #e5e2d4; color: #172a2c; }
-#headphones svg { width: 21px; height: 21px; }
 @media (max-aspect-ratio: 4/5) {
-  #work-title { top: 11.5%; left: max(7.5vw, env(safe-area-inset-left)); }
   #proofs img, #coda { object-position: var(--shot-x, 50%) var(--shot-y, 50%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #work-title { animation: quiet-opening 3.4s both; }
   #memory, #memory.visible, #proofs img { transition-duration: 220ms; }
 }
-@keyframes quiet-opening { 0%, 95% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 
 #far-windows { opacity: 0; transition: opacity .85s linear; }
 @media (prefers-reduced-motion: reduce) { #far-windows { display: none; } }

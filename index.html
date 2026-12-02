@@ -16,13 +16,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="《坐像》：从椅上看蓝灰色的哈德逊河，远岸灯亮。">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="type/portrait-title.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="license" href="现场录音署名.md" title="河岸现场声音署名与许可">
   <link rel="icon" href="data:,">
   <link rel="preload" href="media/riverbank.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="river.css?v=2">
+  <link rel="stylesheet" href="river.css?v=3">
   <script defer src="score.js"></script>
-  <script defer src="river.js"></script>
+  <script defer src="river.js?v=2"></script>
   <script defer src="look.js"></script>
   <script defer src="coda.js?v=4"></script>
 </head>
@@ -41,9 +40,8 @@
         <canvas id="held-coda" aria-hidden="true"></canvas>
       </div>
     </div>
-    <h1 id="work-title"><span lang="zh-CN">坐像</span><i lang="en">Seated Portrait</i></h1>
     <audio id="song" preload="none" src="media/song.mp3"></audio>
-    <button id="headphones" type="button" data-on="false">
+    <button id="headphones" type="button" aria-label="耳机" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3.5 15v-3.4a8.5 8.5 0 1 1 17 0V15"/>
@@ -52,7 +50,6 @@
           <rect x="16.2" y="12.3" width="4.4" height="7.4" rx="1.9"/>
         </g>
       </svg>
-      <span id="action">戴上耳机</span>
     </button>
     <span class="sr-only" id="message" role="status"></span>
   </main>

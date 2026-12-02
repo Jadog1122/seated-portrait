@@ -4,15 +4,11 @@ const view = document.querySelector('#view');
 const water = document.querySelector('#water');
 const song = document.querySelector('#song');
 const button = document.querySelector('#headphones');
-const label = document.querySelector('#action');
 const message = document.querySelector('#message');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const requestedStart = Number(new URLSearchParams(location.search).get('t'));
 let firstListenAt = requestedStart > 0 && requestedStart < portraitScore.end ? requestedStart : null;
-if (firstListenAt !== null) {
-  song.preload = 'metadata';
-  document.querySelector('#work-title').hidden = true;
-}
+if (firstListenAt !== null) song.preload = 'metadata';
 
 let pageDormant = false;
 const inactive = () => document.hidden || pageDormant;
@@ -138,10 +134,9 @@ function prepareSound() {
 
 function showHeadphones(active, feedback = '') {
   on = active;
-  button.dataset.on = String(on);
+  button.setAttribute('aria-pressed', String(on));
   if (window.portraitReady) syncCoda();
-  label.textContent = feedback || (on ? '摘下耳机' : '戴上耳机');
-  message.textContent = feedback || (on ? '已戴上耳机' : '已摘下耳机');
+  message.textContent = feedback;
 }
 
 function mixEnvironment(active, seconds) {
