@@ -64,7 +64,7 @@ window.seatLook = (() => {
       const image = new Image();
       image.alt = '';
       image.className = 'bank-face';
-      image.src = 'media/look/' + name + '.jpg';
+      image.src = 'media/look/' + name + '.jpg?v=038';
       image.style.transform = rotation + ' translateZ(-512px)';
       await image.decode();
       return image;
